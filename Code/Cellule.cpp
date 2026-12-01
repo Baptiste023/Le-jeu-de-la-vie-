@@ -1,6 +1,5 @@
 #include "Cellule.h"
 
-// Un seul état vivant et un seul état mort, partagés par toutes les cellules
 static EtatVivant etatVivant;
 static EtatMort etatMort;
 
