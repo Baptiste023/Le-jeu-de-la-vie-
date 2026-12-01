@@ -1,7 +1,7 @@
 #ifndef CELLULE_H
 #define CELLULE_H
 
-#include "EtatCellule.h"
+#include "Etat.h"
 #include "RegleJeu.h"
 
 class Cellule {
