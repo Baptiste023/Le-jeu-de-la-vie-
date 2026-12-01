@@ -1,8 +1,8 @@
-#include "Etat.h"
 #include "Etat_mort.h"
 
-etat_vivant::est_vivant() const {return false;}
-etat_vivant::instance(){
-    static etat_vivant inst;
-    return inst&
+bool etat_mort::est_vivant() const { return false; }
+
+etat* etat_mort::instance() {
+    static etat_mort inst;
+    return &inst;
 }
