@@ -1,7 +1,7 @@
 #pragma once 
 #include "Etat.h"
 
-class etat_vivant:public etat{
+class etat_mort:public etat{
 public:
     bool est_vivant() const override ;
     static etat* instance();
