@@ -1,5 +1,3 @@
-#pragma once
-
 #include "Etat.h"
 
 etat_vivant::est_vivant() const {return true;}
