@@ -1,7 +1,0 @@
-#include "Etat_vivant.h"
-
-etat_vivant::est_vivant() const {return true;}
-etat_vivant::instance(){
-    static etat_vivant inst;
-    return inst&;
-}
