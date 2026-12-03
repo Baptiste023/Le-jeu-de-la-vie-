@@ -1,14 +1,9 @@
 #include "Cellule.h"
-
-static EtatVivant etatVivant;
-static EtatMort etatMort;
+#include "EtatVivant.h"
+#include "EtatMort.h"
 
 Cellule::Cellule(bool vivante) {
-    if (vivante) {
-        etat = &etatVivant;
-    } else {
-        etat = &etatMort;
-    }
+    etat = vivante ? EtatVivant::instance() : EtatMort::instance();
     prochainEtat = vivante;
 }
 
@@ -22,10 +17,6 @@ void Cellule::calculerProchainEtat(const RegleJeu& regle, int nbVoisines) {
 
 bool Cellule::appliquerProchainEtat() {
     bool avant = estVivante();
-    if (prochainEtat) {
-        etat = &etatVivant;
-    } else {
-        etat = &etatMort;
-    }
+    etat = prochainEtat ? EtatVivant::instance() : EtatMort::instance();
     return avant != prochainEtat;
 }
