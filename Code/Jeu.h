@@ -1,5 +1,4 @@
-#ifndef JEU_H
-#define JEU_H
+#pragma once
 
 #include "Grille.h"
 #include "RegleJeu.h"
@@ -21,4 +20,4 @@ public:
     int getIteration() const;
 };
 
-#endif
+
