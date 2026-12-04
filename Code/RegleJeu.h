@@ -1,4 +1,4 @@
-#pragama once
+#pragma once
 
 class RegleJeu {
     public :
