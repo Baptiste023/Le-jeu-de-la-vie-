@@ -11,7 +11,7 @@ class RegleJeu {
 
 class RegleConway : public RegleJeu{
     public:
-        bool calculerEtat(bool estVivante, int nbVoisines) const override {
+        bool calculerEtat(bool estVivante, int nbVoisines) const override { //redefinition de methode
             if (estVivante){
                 return nbVoisines == 2 || nbVoisines == 3;
             }
