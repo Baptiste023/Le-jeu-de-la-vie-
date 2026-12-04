@@ -15,6 +15,7 @@ public:
     bool estVivante() const;
     void calculerProchainEtat(const RegleJeu& regle, int nbVoisines);
     bool appliquerProchainEtat();
+    void setVivante(bool vivante);
 };
 
 #endif
