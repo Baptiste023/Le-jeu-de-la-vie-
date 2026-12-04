@@ -15,6 +15,11 @@ void Cellule::calculerProchainEtat(const RegleJeu& regle, int nbVoisines) {
     prochainEtat = regle.calculerEtat(estVivante(), nbVoisines);
 }
 
+void Cellule::setVivante(bool vivante) {
+    etat = vivante ? EtatVivant::instance() : EtatMort::instance();
+    prochainEtat = vivante;
+}
+
 bool Cellule::appliquerProchainEtat() {
     bool avant = estVivante();
     etat = prochainEtat ? EtatVivant::instance() : EtatMort::instance();
