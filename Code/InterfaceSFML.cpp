@@ -1,7 +1,7 @@
-#include "InterfaceSFML.hpp"
+#include "InterfaceSFML.h"
 
-#include "Jeu.hpp"
-#include "Motif.hpp"
+#include "Jeu.h"
+#include "Motif.h"
 
 #include <algorithm>
 #include <cmath>
