@@ -18,6 +18,11 @@ public:
     bool estTermine() const;        // true si le jeu est stable ou si on a atteint iterationMax
     const Grille& getGrille() const;
     int getIteration() const;
+    bool estStable() const;
+
+    // Modifications faites par l'utilisateur (mode graphique)
+    void basculerCellule(int ligne, int colonne);   // vivante <-> morte
+    void vider();                                   // tue toutes les cellules
 };
 
 
