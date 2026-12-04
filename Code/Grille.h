@@ -1,5 +1,4 @@
-#ifndef GRILLE_H
-#define GRILLE_H
+#pragma once
 
 #include <vector>
 #include "Cellule.h"
@@ -24,4 +23,4 @@ public:
     bool operator==(const Grille& autre) const;   // deux grilles identiques ?
 };
 
-#endif
+
