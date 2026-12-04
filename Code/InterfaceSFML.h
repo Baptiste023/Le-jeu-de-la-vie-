@@ -2,7 +2,6 @@
 
 #include <SFML/Graphics.hpp>
 
-#include <cstddef>
 #include <string>
 
 class Jeu;
@@ -14,16 +13,13 @@ class Jeu;
 //   Espace          pause / reprise
 //   Flèche droite   une itération (en pause)
 //   Haut / Bas      accélérer / ralentir (aussi + et -)
-//   Tab             changer d'outil (cellule, planeur, canon...)
-//   Clic gauche     poser l'outil choisi
-//   Clic droit      poser / retirer un obstacle
-//   T               grille torique oui / non
+//   Clic gauche     rendre une cellule vivante / morte
 //   Suppr / E       vider la grille
 //   Échap           quitter
 class InterfaceSFML
 {
 public:
-    InterfaceSFML(Jeu &jeu, int delaiMs, int iterationsMax);
+    InterfaceSFML(Jeu &jeu, int delaiMs);
     void executer();
 
 private:
@@ -36,15 +32,12 @@ private:
     sf::VertexArray cases_;
     sf::Clock horloge_;
     int delaiMs_;
-    int iterationsMax_;
     bool enPause_ = false;
-    std::string titre_;     // dernier titre affiché (évite de le renvoyer à chaque image)
-    std::size_t outil_ = 0; // 0 = cellule seule, sinon index+1 dans Motif::catalogue()
+    std::string titre_; // dernier titre affiché (évite de le renvoyer à chaque image)
 
-    bool simulationTerminee() const;
     void gererEvenements();
     void gererTouche(sf::Keyboard::Key touche);
-    void gererClic(sf::Mouse::Button bouton, sf::Vector2i position);
+    void gererClic(sf::Mouse::Button bouton, int x, int y);
     void avancerSiNecessaire();
     void dessiner();
     void mettreAJourTitre();
