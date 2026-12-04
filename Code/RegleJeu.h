@@ -1,5 +1,4 @@
-#ifndef REGLEJEU_H
-#define REGLEJEU_H
+#pragama once
 
 class RegleJeu {
     public :
@@ -19,4 +18,3 @@ class RegleConway : public RegleJeu{
             return nbVoisines == 3;
         }
 };
-#endif
