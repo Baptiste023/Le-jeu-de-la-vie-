@@ -1,7 +1,7 @@
-#include "ModeConsole.hpp"
+#include "ModeConsole.h"
 
-#include "FichierGrille.hpp"
-#include "Jeu.hpp"
+#include "FichierGrille.h"
+#include "Jeu.h"
 
 #include <ostream>
 #include <stdexcept>
