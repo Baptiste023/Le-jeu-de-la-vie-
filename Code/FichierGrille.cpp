@@ -1,6 +1,7 @@
 #include "FichierGrille.h"
 #include <fstream>
-#include <stdexecpt>
+#include <stdexcept>
+#include <string>
 
 Grille FichierGrille::charger(const std::string& chemin) {
     std::ifstream fichier(chemin);
@@ -42,4 +43,19 @@ Grille FichierGrille::charger(const std::string& chemin) {
     }
 
     return grille;
+}
+
+void FichierGrille::sauvegarder(const Grille& grille, const std::string& chemin) {
+    std::ofstream fichier(chemin);
+    if (!fichier) {
+        throw std::runtime_error("Impossible d'ecrire le fichier : " + chemin);
+    }
+    fichier << grille.getNbLignes() << " " << grille.getNbColonnes() << "\n";
+    for (int l = 0; l < grille.getNbLignes(); l++) {
+        for (int c = 0; c < grille.getNbColonnes(); c++) {
+            if (c > 0) fichier << " ";
+            fichier << (grille.getCellule(l, c).estVivante() ? 1 : 0);
+        }
+        fichier << "\n";
+    }
 }
