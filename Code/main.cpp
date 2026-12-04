@@ -1,33 +1,44 @@
 #include "FichierGrille.h"
+#include "InterfaceSFML.h"
 #include "Jeu.h"
+#include "ModeConsole.h"
 #include "RegleJeu.h"
 
 #include <filesystem>
 #include <iostream>
 #include <string>
 
+// Usage : ./jeu <fichier> [nbIterations] [--gui]
+//   sans --gui : mode console, écrit chaque itération dans <fichier>_out/
+//   avec --gui : mode graphique SFML
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        std::cerr << "Usage : " << argv[0] << " <fichier> [nbIterations]\n";
+        std::cerr << "Usage : " << argv[0] << " <fichier> [nbIterations] [--gui]\n";
         return 1;
     }
-    const int nbIterations = (argc >= 3) ? std::stoi(argv[2]) : 10;
+
+    int nbIterations = 10;
+    bool graphique = false;
+    for (int i = 2; i < argc; i++) {
+        const std::string argument = argv[i];
+        if (argument == "--gui") {
+            graphique = true;
+        } else {
+            nbIterations = std::stoi(argument);
+        }
+    }
 
     try {
-        std::filesystem::path entree(argv[1]);
-        std::filesystem::path sortie = entree.parent_path() / (entree.stem().string() + "_out");
-        std::filesystem::create_directories(sortie);
-
         RegleConway regle;
         Jeu jeu(FichierGrille::charger(argv[1]), &regle, nbIterations);
 
-        while (!jeu.estTermine()) {
-            jeu.iterer();
-            FichierGrille::sauvegarder(
-                jeu.getGrille(),
-                (sortie / ("iteration_" + std::to_string(jeu.getIteration()) + ".txt")).string());
+        if (graphique) {
+            InterfaceSFML interface(jeu, 200);
+            interface.executer();
+        } else {
+            ModeConsole console(jeu, ModeConsole::dossierSortiePour(argv[1]), nbIterations, std::cout);
+            console.executer();
         }
-        std::cout << jeu.getIteration() << " iteration(s) ecrite(s) dans " << sortie << "\n";
     } catch (const std::exception& e) {
         std::cerr << "Erreur : " << e.what() << "\n";
         return 1;
