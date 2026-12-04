@@ -31,3 +31,25 @@ const Grille& Jeu::getGrille() const {
 int Jeu::getIteration() const {
     return iteration;
 }
+
+bool Jeu::estStable() const {
+    return stable;
+}
+
+void Jeu::basculerCellule(int ligne, int colonne) {
+    if (ligne < 0 || ligne >= grille.getNbLignes() || colonne < 0 || colonne >= grille.getNbColonnes()) {
+        return;
+    }
+    Cellule& cellule = grille.getCellule(ligne, colonne);
+    cellule.setVivante(!cellule.estVivante());
+    stable = false;   // la grille a été modifiée : elle peut de nouveau évoluer
+}
+
+void Jeu::vider() {
+    for (int l = 0; l < grille.getNbLignes(); l++) {
+        for (int c = 0; c < grille.getNbColonnes(); c++) {
+            grille.getCellule(l, c).setVivante(false);
+        }
+    }
+    stable = false;
+}
